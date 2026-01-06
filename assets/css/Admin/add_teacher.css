@@ -1,0 +1,176 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.main {
+    width: 85%;
+    height: 100%;
+    background-color: rgb(224, 224, 224);
+    overflow: auto;
+    position: relative;
+}
+
+.group_header {
+    width: 100%;
+    height: 8%;
+    padding: 10px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: rgb(255, 255, 255);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+.group_header h3 {
+    color: #000000;
+}
+
+.group_add_teacher {
+    width: 100%;
+    height: 92%;
+    position: absolute;
+    top: 8%;
+    /* same as .group-header height */
+    left: 0;
+    background-color: #ffffff;
+    overflow: auto;
+    border-top: 2px solid #003366;
+    box-sizing: border-box;
+}
+
+.group_add_teacher_container {
+    width: 40%;
+    height: fit-content;
+    padding: 10px 10px 30px 10px;
+    background-color: #ffffff;
+}
+
+.group_add_teacher_container form {
+    margin-left: 10px;
+}
+
+.group_add_teacher_container h4 {
+    margin-bottom: 1rem;
+}
+
+.form-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+h2 {
+    color: #003366;
+    margin-bottom: 20px;
+}
+
+.form-row {
+    display: flex;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+    gap: 20px;
+}
+
+.form-group {
+    flex: 1;
+    min-width: 200px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+select,
+textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #999;
+    border-radius: 4px;
+    box-sizing: border-box;
+    transition: outline 0.2s ease;
+}
+
+/* ✅ Outline color on focus */
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid #0059b3;
+    border-color: #0059b3;
+}
+
+.optional {
+    font-weight: normal;
+    font-style: italic;
+    font-size: 0.9em;
+    color: #666;
+}
+
+.gender-options {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.gender-options label {
+    font-weight: normal;
+}
+
+.buttons {
+    text-align: right;
+    margin-top: 20px;
+}
+
+.save-btn {
+    background-color: #003366;
+    color: #fff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.save-btn:hover {
+    background-color: #0059b3;
+}
+
+.alert {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    padding: 15px 25px;
+    border-radius: 8px;
+    font-size: 16px;
+    max-width: 80%;
+    width: fit-content;
+    text-align: center;
+    animation: fadeIn 0.4s ease-in-out;
+}
+  
+.alert-error {
+    background-color: #d4edda;
+    border: 1px solid #c3e6cb;
+    color: rgb(207, 17, 17);
+}

@@ -1,0 +1,227 @@
+* {
+	margin: 0;
+	padding: 0;
+}
+html,
+body {
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	padding: 0;
+	font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.main {
+	width: 85%;
+	height: 100%;
+	background-color: rgb(255, 255, 255);
+	overflow: auto;
+	position: relative;
+}
+
+.group_header {
+	width: 100%;
+	height: 8%;
+	padding: 10px;
+	box-sizing: border-box;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+.group_header h3 {
+	color: #161616;
+}
+
+
+.group_body{
+	width: 100%;
+	height: fit-content;
+	overflow: auto;
+}
+.info_content {
+    width: 100%;
+    padding: 30px 60px;
+    box-sizing: border-box;
+    display: flex;
+    gap: 40px;
+    background-color: #f8fafc; /* cleaner background */
+}
+
+.group1 {
+    width: 250px;
+    height: 250px;
+    box-sizing: border-box;
+    border-radius: 10px;
+    overflow: hidden;        /* hide overflow */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.group1 img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;       /* auto fit image */
+}
+
+.group2 {
+    flex: 1;
+}
+.student-info-form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px 30px;
+}
+.form-row-group-1 {
+    display: grid;
+    grid-template-columns: 1fr 3fr 1fr; /* Name is widest */
+    gap: 20px;
+    grid-column: span 2;
+}
+.form-row-group-2 {
+    display: grid;
+    grid-template-columns: 1fr 3fr 1fr; /* Name is widest */
+    gap: 20px;
+    grid-column: span 2;
+}
+.form-row-group-3 {
+    display: grid;
+    grid-template-columns: 1.5fr 1.5fr 3fr; /* address wider */
+    gap: 20px;
+    grid-column: span 2;
+}
+
+.form-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-row label {
+    font-size: 13px;
+    color: #374151;
+    font-weight: 600;
+}
+
+.form-row input {
+    padding: 10px 12px;
+    font-size: 14px;
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
+    background-color: #ffffff;
+    color: #111827;
+}
+.form-row input[readonly] {
+    background-color: #f9fafb;
+    cursor: default;
+}
+.form-row input.not-enrolled {
+    color: #dc2626;
+    font-weight: 600;
+}
+
+
+
+
+.grade_section {
+	width: 100%;
+	height: fit-content;
+	padding: 20px 40px 20px 40px;
+	box-sizing: border-box;
+}
+.grade_section h3 {
+	color: #161616;
+}
+
+
+.grade_section {
+    margin-top: 40px;
+}
+
+.grade_section h3 {
+    margin-bottom: 20px;
+    color: #1f2937;
+}
+
+.sy-block {
+    margin-bottom: 30px;
+}
+
+.sy-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #374151;
+}
+
+.grades-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.grades-table th,
+.grades-table td {
+    padding: 10px;
+    border: 1px solid #bcbcbc;
+}
+
+.grades-table td {
+    text-align: center;
+	width: 10px;
+}
+
+.grades-table td:first-child {
+    text-align: left;
+}
+
+.grades-table th {
+    background-color: #003366;
+	color: #ffffff;
+    font-weight: 600;
+}
+
+.grades-table tr:nth-child(even) {
+    background-color: #fafafa;
+}
+
+.no-grades {
+    color: #383838;
+    font-style: italic;
+}
+
+
+
+
+
+
+.alert {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    padding: 15px 25px;
+    border-radius: 8px;
+    font-size: 16px;
+    max-width: 80%;
+    width: fit-content;
+    text-align: center;
+    animation: fadeIn 0.4s ease-in-out;
+}
+  
+.alert-success {
+    background-color: #d4edda;
+    border: 1px solid #c3e6cb;
+    color: #155724;
+}
+
+.alert-error {
+    background-color: #d4edda;
+    border: 1px solid #c3e6cb;
+    color: #cf1212;
+}

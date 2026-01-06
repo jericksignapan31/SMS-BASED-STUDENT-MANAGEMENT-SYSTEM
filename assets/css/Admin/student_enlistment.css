@@ -1,0 +1,427 @@
+* {
+	margin: 0;
+	padding: 0;
+}
+
+html,
+body {
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	padding: 0;
+	font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.main {
+	width: 85%;
+	height: 100%;
+	background-color: rgb(224, 224, 224);
+	overflow: auto;
+	position: relative;
+}
+
+.group_header {
+	width: 100%;
+	height: 8%;
+	padding: 10px;
+	box-sizing: border-box;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	background-color: rgb(255, 255, 255);
+	box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+.group_header h3 {
+	color: #000000;
+}
+
+.group_add_student {
+	width: 100%;
+	height: 92%;
+	position: absolute;
+	/* same as .group-header height */
+	left: 0;
+	overflow: auto;
+	border-top: 2px solid #003366;
+	box-sizing: border-box;
+}
+
+.group_add_student_container {
+	width: 100%;
+	height: 100%;
+	padding: 10px 10px 30px 10px;
+	background-color: #ffffff;
+	box-sizing: border-box;
+	overflow: auto;
+}
+
+h4 {
+	margin-bottom: 1rem;
+}
+
+.group_add_student_container form {
+	width: 70%;
+	margin-left: 10px;
+	padding: 10px;
+	box-sizing: border-box;
+}
+
+.form-group-1 {
+	width: 100%;
+	margin-bottom: 15px;
+}
+.form-group-1 label {
+	display: block;
+	margin-bottom: 5px;
+}
+.form-group-1 input {
+	width: 100%;
+	padding: 8px;
+	border: 1px solid #999;
+	border-radius: 4px;
+	box-sizing: border-box;
+	transition: outline 0.2s ease;
+}
+.input-with-status {
+	position: relative;
+}
+.input-with-status .input-status {
+	position: absolute;
+	right: 8px;
+	top: 32px; /* adjust to align vertically with your input */
+	font-size: 12px;
+    font-weight: bold;
+	color: #e71212; /* amber-ish warning */
+	background: #ffffff; /* light amber */
+	border: 1px solid #f50b0b;
+	border-radius: 6px;
+	padding: 2px 6px;
+	display: none; /* hidden until needed */
+	pointer-events: none;
+	white-space: nowrap;
+}
+
+.form-group-2 {
+	width: 100%;
+	margin-bottom: 15px;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+.form-group-2 label {
+	display: block;
+	margin-bottom: 5px;
+}
+.form-group-2 input {
+	width: 100%;
+	padding: 8px;
+	border: 1px solid #999;
+	border-radius: 4px;
+	box-sizing: border-box;
+	transition: outline 0.2s ease;
+}
+.form-group-2 #form-control-4 select {
+	width: 100%;
+	padding: 8px;
+	border: 1px solid #999;
+	border-radius: 4px;
+	box-sizing: border-box;
+	transition: outline 0.2s ease;
+}
+.form-group-2 #form-control-1 {
+	width: 35%;
+}
+.form-group-2 #form-control-2 {
+	width: 35%;
+}
+.form-group-2 #form-control-3 {
+	width: 10%;
+}
+.form-group-2 #form-control-4 {
+	width: 20%;
+}
+
+.form-group-3 {
+	width: 100%;
+	margin-bottom: 15px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 100px;
+}
+.form-group-3 label {
+	display: block;
+	margin-bottom: 5px;
+}
+.form-group-3 #gender-options {
+	display: flex;
+	gap: 20px;
+	align-items: center;
+}
+.form-group-3 #gender-options label {
+	font-weight: normal;
+}
+.form-group-3 #form-control-1 {
+	width: 50%;
+}
+.form-group-3 #form-control-1 input {
+	width: 100%;
+	padding: 8px;
+	border: 1px solid #999;
+	border-radius: 4px;
+	box-sizing: border-box;
+	transition: outline 0.2s ease;
+}
+
+.form-group-4 {
+	width: 100%;
+	margin-bottom: 15px;
+}
+.form-group-4-address-container {
+	width: 100%;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+.form-group-4 label {
+	display: block;
+	margin-bottom: 5px;
+}
+.form-group-4 #form-control-1 {
+	width: 33%;
+}
+.form-group-4 #form-control-2 {
+	width: 33%;
+}
+.form-group-4 #form-control-3 {
+	width: 33%;
+}
+.form-group-4 #form-control-4 {
+	width: 100%;
+}
+.form-group-4 #form-control-1 select {
+	width: 100%;
+	padding: 8px;
+	border: 1px solid #999;
+	border-radius: 4px;
+	box-sizing: border-box;
+	transition: outline 0.2s ease;
+}
+.form-group-4 #form-control-2 select {
+	width: 100%;
+	padding: 8px;
+	border: 1px solid #999;
+	border-radius: 4px;
+	box-sizing: border-box;
+	transition: outline 0.2s ease;
+}
+.form-group-4 #form-control-3 select {
+	width: 100%;
+	padding: 8px;
+	border: 1px solid #999;
+	border-radius: 4px;
+	box-sizing: border-box;
+	transition: outline 0.2s ease;
+}
+.form-group-4 #form-control-4 input {
+	width: 100%;
+	padding: 8px;
+	border: 1px solid #999;
+	border-radius: 4px;
+	box-sizing: border-box;
+	transition: outline 0.2s ease;
+	margin-top: 10px;
+}
+
+.form-group-5 {
+	width: 100%;
+	margin-bottom: 15px;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+.form-group-5 label {
+	display: block;
+	margin-bottom: 5px;
+}
+.form-group-5 #form-control-1 select,
+#form-control-2 select {
+	width: 100%;
+	padding: 8px;
+	border: 1px solid #999;
+	border-radius: 4px;
+	box-sizing: border-box;
+	transition: outline 0.2s ease;
+}
+.form-group-5 input {
+	width: 100%;
+	padding: 8px;
+	border: 1px solid #999;
+	border-radius: 4px;
+	box-sizing: border-box;
+	transition: outline 0.2s ease;
+}
+.form-group-5 #form-control-1 {
+	width: 50%;
+}
+.form-group-5 #form-control-2 {
+	width: 50%;
+}
+
+.form-group-6 {
+	width: 100%;
+	margin-bottom: 15px;
+	display: block;
+	align-items: center;
+	gap: 10px;
+}
+.form-group-6_sub_container {
+	display: flex;
+	width: 100%;
+	gap: 10px;
+}
+.form-group-6 label {
+	display: block;
+	margin-bottom: 5px;
+}
+.form-group-6 input {
+	width: 100%;
+	padding: 8px;
+	border: 1px solid #999;
+	border-radius: 4px;
+	box-sizing: border-box;
+	transition: outline 0.2s ease;
+}
+.form-group-6 #form-control-1 {
+	width: 100%;
+}
+.form-group-6 #form-control-2 {
+	width: 50%;
+}
+.form-group-6 #form-control-3 {
+	width: 50%;
+}
+
+.form-group-7 {
+	width: 100%;
+	margin-bottom: 20px;
+}
+.form-group-7-address-container {
+	width: 100%;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+.form-group-7 label {
+	display: block;
+	margin-bottom: 5px;
+}
+.form-group-7 #form-control-1 {
+	width: 33%;
+}
+.form-group-7 #form-control-2 {
+	width: 33%;
+}
+.form-group-7 #form-control-3 {
+	width: 33%;
+}
+.form-group-7 #form-control-4 {
+	width: 100%;
+}
+.form-group-7 #form-control-1 select {
+	width: 100%;
+	padding: 8px;
+	border: 1px solid #999;
+	border-radius: 4px;
+	box-sizing: border-box;
+	transition: outline 0.2s ease;
+}
+.form-group-7 #form-control-2 select {
+	width: 100%;
+	padding: 8px;
+	border: 1px solid #999;
+	border-radius: 4px;
+	box-sizing: border-box;
+	transition: outline 0.2s ease;
+}
+.form-group-7 #form-control-3 select {
+	width: 100%;
+	padding: 8px;
+	border: 1px solid #999;
+	border-radius: 4px;
+	box-sizing: border-box;
+	transition: outline 0.2s ease;
+}
+.form-group-7 #form-control-4 input {
+	width: 100%;
+	padding: 8px;
+	border: 1px solid #999;
+	border-radius: 4px;
+	box-sizing: border-box;
+	transition: outline 0.2s ease;
+	margin-top: 10px;
+}
+
+.group_add_student_container input:focus,
+.group_add_student_container select:focus,
+.group_add_student_container textarea:focus {
+	outline: 2px solid #0059b3;
+	border-color: #0059b3;
+}
+
+.group_add_student_container button[type="submit"] {
+	width: 100%;
+	padding: 12px;
+	background-color: #0059b3;
+	border: none;
+	border-radius: 5px;
+	color: white;
+	font-size: 16px;
+	cursor: pointer;
+}
+
+.group_add_student_container button[type="submit"]:hover {
+	background-color: #003f7d;
+}
+
+.group_reenroll_student_container {
+	width: 100%;
+	height: 100%;
+	padding: 10px 10px 30px 10px;
+	background-color: #ffffff;
+	box-sizing: border-box;
+	display: none;
+}
+
+.alert {
+	position: absolute;
+	top: 20px;
+	left: 50%;
+	transform: translateX(-50%);
+	z-index: 10;
+	padding: 15px 25px;
+	border-radius: 8px;
+	font-size: 16px;
+	max-width: 80%;
+	width: fit-content;
+	text-align: center;
+	animation: fadeIn 0.4s ease-in-out;
+}
+
+.alert-success {
+	background-color: #d4edda;
+	border: 1px solid #c3e6cb;
+	color: #155724;
+}
+
+.alert-error {
+	background-color: #d4edda;
+	border: 1px solid #c3e6cb;
+	color: #cf1212;
+}

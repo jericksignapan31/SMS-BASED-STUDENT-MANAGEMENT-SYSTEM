@@ -1,0 +1,342 @@
+* {
+	margin: 0;
+	padding: 0;
+}
+html,
+body {
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	padding: 0;
+	font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.main {
+	width: 85%;
+	height: 100%;
+	background-color: rgb(224, 224, 224);
+	box-sizing: border-box;
+	overflow: auto;
+}
+
+.group-name_tag {
+	width: 100%;
+	height: 30%;
+	padding: 10px 10px;
+	box-sizing: border-box;
+}
+.name-tag {
+	width: 100%;
+	height: 100%;
+	background-size: cover;
+	background-position: center;
+	background-color: #003366;
+	border-radius: 10px;
+	padding: 10px;
+	box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+	box-sizing: border-box;
+}
+.tag-content-1 {
+	width: 100%;
+	height: 75%;
+	display: flex;
+	align-items: end;
+}
+.tag-content-1 h2,
+p {
+	font-size: 1.5em;
+	color: #ffffff;
+}
+.tag-content-2 {
+	display: flex;
+	align-items: end;
+}
+.tag-content-2 p {
+	font-size: 1em;
+	color: #ffffff;
+}
+
+.group-main_content {
+	width: 100%;
+	height: fit-content;
+	padding: 0px 10px 10px 10px;
+	display: flex;
+	box-sizing: border-box;
+	gap: 10px;
+}
+
+.group-main_content1 {
+	width: 70%;
+	height: fit-content;
+	padding: 10px;
+	box-sizing: border-box;
+}
+.group-main_content1_header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+.group-main_content1_header h1 {
+	color: #003366;
+	margin-bottom: 20px;
+}
+
+.group-main_content1_body {
+	width: 100%;
+	height: fit-content;
+	box-sizing: border-box;
+}
+
+.group-main_content1_body_section1 {
+	width: 100%;
+	display: flex;
+	gap: 20px;
+	align-items: stretch;
+	box-sizing: border-box;
+}
+
+/* Default card */
+.section1_row-span {
+	flex: 0 0 150px; /* fixed width → first 2 cards */
+	min-height: 120px;
+	border-radius: 16px;
+	background: linear-gradient(135deg, #0c4f91, #0a3e73);
+	color: #fff;
+	padding: 15px;
+	box-sizing: border-box;
+	box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	text-align: center;
+}
+
+/* Icon circle */
+.section1_row-span .icon-wrapper {
+	width: 56px;
+	height: 56px;
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.85); /* soft circle like image */
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin-bottom: 6px;
+}
+
+/* Icon */
+.section1_row-span .icon-wrapper i {
+	font-size: 22px;
+	color: #4b5563; /* dark gray icon like sample */
+}
+
+/* Big number */
+.section1_row-span .card-number {
+	font-size: 32px;
+	font-weight: 700;
+	line-height: 1;
+}
+
+/* Label text */
+.section1_row-span .card-label {
+	font-size: 14px;
+	font-weight: 500;
+	opacity: 0.9;
+}
+
+/* ✅ THIRD CARD grows */
+.section1_row-span.grow {
+	flex: 1 1 auto; /* fills remaining space */
+}
+
+.grades_container {
+	width: 100%;
+	display: flex;
+	justify-content: space-between;
+	gap: 0; /* separators handle spacing */
+	margin-bottom: 10px;
+}
+
+/* Each grading column */
+.grades_block {
+	flex: 1;
+	text-align: center;
+	padding: 0 20px;
+	position: relative;
+}
+
+/* Numbers row */
+.grades_numbers {
+	display: flex;
+	justify-content: center;
+	gap: 30px;
+	margin-bottom: 6px;
+}
+
+/* Graded / Not graded item */
+.grade_item {
+	text-align: center;
+}
+
+/* Big number */
+.grade_value {
+	font-size: 28px;
+	font-weight: 700;
+}
+
+/* Small label under number */
+.grade_text {
+	font-size: 12px;
+	opacity: 0.9;
+	margin-bottom: 10px;
+}
+
+/* Grading label */
+.grading_label {
+	font-size: 13px;
+	font-weight: 500;
+	margin-top: 6px;
+}
+
+/* Bottom title */
+.grades_title {
+	margin-top: 8px;
+	font-size: 14px;
+	opacity: 0.9;
+	text-align: center;
+}
+
+.grades_block:not(:last-child)::after {
+	content: "";
+	position: absolute;
+	right: 0;
+	top: 15%;
+	height: 70%;
+	width: 1px;
+	background: rgba(255, 255, 255, 0.35);
+}
+
+.grade_item:first-child .grade_value {
+	color: #e5f2ff;
+}
+
+.grade_item:last-child .grade_value {
+	opacity: 0.85;
+}
+
+.group-main_content1_body_section2 {
+	width: 100%;
+	padding: 10px;
+}
+
+.group-main_content2 {
+	width: 30%;
+	height: fit-content;
+	overflow: hidden;
+	box-sizing: border-box;
+}
+.calendar-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 10px;
+	box-sizing: border-box;
+}
+.calendar {
+	width: 98%;
+	margin: 0;
+	padding: 10px;
+	box-sizing: border-box;
+	background-color: #ffffff;
+	border-radius: 10px;
+	display: block;
+	margin-left: auto;
+	margin-right: 0px;
+}
+.calendar table {
+	width: 100%;
+	border-collapse: collapse;
+}
+.calendar th,
+.calendar td {
+	height: 30px;
+	box-sizing: border-box;
+	text-align: center;
+	font-size: 11px;
+}
+.calendar td.today {
+	background-color: #cce5ff;
+	text-align: center;
+}
+
+.attendance-graph {
+	width: 60%;
+	height: 380px;
+	padding: 20px;
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	border-radius: 18px;
+	background: linear-gradient(135deg, #ffffff, #bdbdbd);
+	box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+.attendance-header {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	margin-bottom: 10px;
+}
+
+.attendance-header h4 {
+	margin: 0;
+	font-size: 16px;
+	font-weight: 600;
+	color: #000000;
+}
+
+.attendance-sub {
+	font-size: 12px;
+	opacity: 0.85;
+	color: #000000;
+}
+
+/* Chart wrapper */
+.attendance-canvas {
+	flex: 1;
+	position: relative;
+}
+
+.grades-graph {
+    width: 40%;
+    height: 380px;
+    padding: 20px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    border-radius: 18px;
+    background-color: #ffffff;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    gap: 10px;
+}
+
+/* Canvas wrapper */
+.grades-canvas {
+    flex: 1;
+    position: relative;
+}
+
+/* Optional: subtle divider */
+.grades-graph::after {
+    content: "";
+    width: 60%;
+    height: 1px;
+    background: #e5e7eb;
+    margin-top: 10px;
+}
