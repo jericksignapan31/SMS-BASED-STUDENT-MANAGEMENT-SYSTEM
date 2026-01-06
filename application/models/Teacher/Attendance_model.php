@@ -19,21 +19,14 @@ class Attendance_model extends CI_Model
         // Join students
         $this->db->join(
             'students_tbl s',
-            's.entity_ID = e.Student_entity_ID',
+            's.entity_ID = e.student_ID',
             'inner'
-        );
-
-        // Join pivot table (student ↔ parent)
-        $this->db->join(
-            'student_parent_tbl sp',
-            'sp.student_entity_ID = s.entity_ID',
-            'left'
         );
 
         // Join parents
         $this->db->join(
             'parents_tbl p',
-            'p.entity_ID = sp.parent_entity_ID',
+            'p.student_Entity_ID = s.entity_ID',
             'left'
         );
 

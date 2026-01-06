@@ -16,12 +16,14 @@ while($row = $res->fetch_assoc()) {
     echo "- " . $row['Field'] . " (" . $row['Type'] . ")\n";
 }
 
-echo "\nstudents_tbl first row:\n";
-$res = $conn->query("SELECT * FROM students_tbl LIMIT 1");
-if ($res && $row = $res->fetch_assoc()) {
-    print_r($row);
+echo "\nSample Parent Accounts:\n";
+$res = $conn->query("SELECT parent_gardian_contact_email, parent_gardian_contact_no FROM parents_tbl LIMIT 5");
+if ($res && $res->num_rows > 0) {
+    while($row = $res->fetch_assoc()) {
+        echo "Email: " . $row['parent_gardian_contact_email'] . " | Password: " . $row['parent_gardian_contact_no'] . "\n";
+    }
 } else {
-    echo "No records found.\n";
+    echo "No parent accounts found yet.\n";
 }
 
 $conn->close();

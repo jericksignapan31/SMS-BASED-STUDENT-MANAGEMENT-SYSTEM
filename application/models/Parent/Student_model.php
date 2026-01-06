@@ -47,21 +47,21 @@ class Student_model extends CI_Model
     public function count_by_parent($parent_id)
     {
         return $this->db
-            ->where('parent_entity_ID', $parent_id)
-            ->count_all_results('student_parent_tbl');
+            ->where('parent_ID', $parent_id)
+            ->count_all_results('parents_tbl');
     }
 
     public function get_student_by_parent($parent_id)
     {
         return $this->db
-            ->select('students_tbl.*')
-            ->from('student_parent_tbl')
+            ->select('students_tbl.*, students_tbl.student_ID AS Student_ID')
+            ->from('parents_tbl')
             ->join(
                 'students_tbl',
-                'student_parent_tbl.student_entity_ID = students_tbl.entity_ID',
+                'parents_tbl.student_Entity_ID = students_tbl.entity_ID',
                 'inner'
             )
-            ->where('student_parent_tbl.parent_entity_ID', $parent_id)
+            ->where('parents_tbl.parent_ID', $parent_id)
             ->get()
             ->result();
     }
@@ -71,16 +71,17 @@ class Student_model extends CI_Model
         return $this->db
             ->select('
                 students_tbl.*,
-                enrollment_tbl.grade_lvl,
+                students_tbl.student_ID AS Student_ID,
+                section_tbl.grade_level,
                 enrollment_tbl.section_ID,
-                section_tbl.section_Name
+                section_tbl.section_name
             ')
             ->from('students_tbl')
 
             // Join enrollment
             ->join(
                 'enrollment_tbl',
-                'enrollment_tbl.Student_entity_ID = students_tbl.entity_ID',
+                'enrollment_tbl.student_ID = students_tbl.entity_ID',
                 'left'
             )
 
@@ -100,7 +101,7 @@ class Student_model extends CI_Model
     {
         $this->db->select('
             grades_tbl.*,
-            grades_tbl.SY AS grade_sy,
+            grades_tbl.sy_ID AS grade_sy,
 
             sy_tbl.SY_ID AS sy_id,
             sy_tbl.SY AS school_year,
@@ -111,13 +112,13 @@ class Student_model extends CI_Model
         $this->db->from('grades_tbl');
 
         // Join School Year
-        $this->db->join('sy_tbl', 'sy_tbl.SY_ID = grades_tbl.SY', 'inner');
+        $this->db->join('sy_tbl', 'sy_tbl.SY_ID = grades_tbl.sy_ID', 'inner');
 
         // Join Subject
         $this->db->join('subject_tbl', 'subject_tbl.subject_ID = grades_tbl.subject_ID', 'inner');
 
-        $this->db->where('grades_tbl.student_entity_ID', $student_entity_ID);
-        $this->db->where('grades_tbl.SY', $sy_id);
+        $this->db->where('grades_tbl.student_ID', $student_entity_ID);
+        $this->db->where('grades_tbl.sy_ID', $sy_id);
 
         return $this->db->get()->result_array();
     }
@@ -142,11 +143,11 @@ class Student_model extends CI_Model
             )
             ->join(
                 'sy_tbl',
-                'sy_tbl.SY_ID = attendance_tbl.S_Y',
+                'sy_tbl.SY_ID = attendance_tbl.sy_ID',
                 'inner'
             )
             ->where('attendance_tbl.student_entity_ID', (int) $student_entity_ID)
-            ->where('attendance_tbl.S_Y', (int) $sy_id)
+            ->where('attendance_tbl.sy_ID', (int) $sy_id)
             ->group_by([
                 'attendance_tbl.subject_ID',
                 'subject_tbl.subject_name',
@@ -160,13 +161,13 @@ class Student_model extends CI_Model
     public function get_student_SPR($student_entity_ID, $sy_id)
     {
         $this->db->select('
-            g.record_ID,
-            g.student_entity_ID,
+            g.grade_ID,
+            g.student_ID,
             g.first_grading,
             g.second_grading,
             g.third_grading,
             g.forth_grading,
-            g.SY,
+            g.sy_ID,
             s.subject_name,
             sy.SY
         ');
@@ -182,12 +183,12 @@ class Student_model extends CI_Model
         // JOIN SCHOOL YEAR
         $this->db->join(
             'sy_tbl sy',
-            'sy.SY_ID = g.SY',
+            'sy.SY_ID = g.sy_ID',
             'left'
         );
 
-        $this->db->where('g.student_entity_ID', $student_entity_ID);
-        $this->db->order_by('g.SY', 'ASC');
+        $this->db->where('g.student_ID', $student_entity_ID);
+        $this->db->order_by('g.sy_ID', 'ASC');
         $this->db->order_by('s.subject_name', 'ASC');
 
         return $this->db->get()->result();
