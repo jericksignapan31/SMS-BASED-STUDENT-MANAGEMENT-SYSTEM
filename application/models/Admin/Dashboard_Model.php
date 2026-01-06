@@ -17,8 +17,9 @@ class Dashboard_model extends CI_Model
     public function get_SY($s_ID)
     {
         return $this->db
+            ->select('sy_ID AS SY_ID, school_ID, s_ID, SY, status, no_max_students_per_classroom')
             ->where('school_ID', $s_ID)
-            ->order_by('SY_ID', 'DESC')
+            ->order_by('sy_ID', 'DESC')
             ->limit(1)
             ->get('sy_tbl')
             ->row_array();

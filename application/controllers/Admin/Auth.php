@@ -270,8 +270,16 @@ class Auth extends CI_Controller
 			$this->load->model('Admin/Student_Model');
 
 			$sy_data = $this->Student_Model->get_SY($s_ID);
+			
+			// DEBUG
+			error_log("Student_enlistment - school_ID: " . $s_ID);
+			error_log("SY Data: " . json_encode($sy_data));
+			
 			if (!isset($sy_data['SY_ID'])) {
-				show_error('School Year data is missing or invalid.');
+				// Try to get ANY sy_tbl data to debug
+				$all_sy = $this->db->get('sy_tbl')->result_array();
+				error_log("All SY records: " . json_encode($all_sy));
+				show_error('School Year data is missing or invalid. Debug: school_ID=' . $s_ID);
 				return;
 			}
 

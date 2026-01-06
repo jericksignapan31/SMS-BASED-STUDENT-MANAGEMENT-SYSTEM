@@ -24,7 +24,7 @@ class Teacher_Model extends CI_Model
 
     public function get_all_teachers_with_department($s_ID)
     {
-        $this->db->select('teacher_tbl.*, department_tbl.*');
+        $this->db->select('teacher_tbl.teacher_ID, teacher_tbl.teacher_id, teacher_tbl.entity_id, teacher_tbl.fname, teacher_tbl.lname, teacher_tbl.mname, teacher_tbl.email, teacher_tbl.profile, teacher_tbl.Department, department_tbl.department_name');
         $this->db->from('teacher_tbl');
         $this->db->join('department_tbl', 'teacher_tbl.Department = department_tbl.id', 'left');
 

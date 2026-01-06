@@ -4,18 +4,19 @@ class Student_model extends CI_Model
 {
     function get_SY($s_ID)
     {
+        $this->db->select('sy_ID AS SY_ID, sy_ID, school_ID, s_ID, SY, status, no_max_students_per_classroom');
         $this->db->where('school_ID', $s_ID);
-        $this->db->order_by('SY_ID', 'DESC'); // Order from latest to oldest
+        $this->db->order_by('sy_ID', 'DESC'); // Order from latest to oldest
         $this->db->limit(1); // Only get the latest
         $query = $this->db->get('sy_tbl');
-        return $query->row(); // Return single latest SY row
+        return $query->row_array(); // Return single latest SY row
     }
 
     public function get_latest_sy_id()
     {
-        $this->db->select('SY_ID');
+        $this->db->select('sy_ID AS SY_ID');
         $this->db->from('sy_tbl');
-        $this->db->order_by('SY_ID', 'DESC');
+        $this->db->order_by('sy_ID', 'DESC');
         $this->db->limit(1);
 
         $query = $this->db->get();
@@ -29,9 +30,9 @@ class Student_model extends CI_Model
 
     public function get_latest_sy_id_for_attendance()
     {
-        $this->db->select('SY_ID');
+        $this->db->select('sy_ID AS SY_ID');
         $this->db->from('sy_tbl');
-        $this->db->order_by('SY_ID', 'ASC');
+        $this->db->order_by('sy_ID', 'ASC');
         $this->db->limit(1);
 
         $query = $this->db->get();

@@ -5,7 +5,7 @@ class Section_Model extends CI_Model
 
     public function check_existing_section($section, $gLevel, $school_ID)
     {
-        $this->db->where('section_Name', $section);
+        $this->db->where('section_name', $section);
         $this->db->where('grade_level', $gLevel);
         $this->db->where('school_ID', $school_ID);
         $query = $this->db->get('section_tbl');
@@ -20,9 +20,10 @@ class Section_Model extends CI_Model
 
     function get_all_sections($s_ID)
     {
+        $this->db->select('section_ID, section_name AS section_Name, grade_level, school_ID');
         $this->db->where('school_ID', $s_ID);
         $this->db->order_by('grade_level', 'ASC');
-        $this->db->order_by('section_Name', 'ASC');
+        $this->db->order_by('section_name', 'ASC');
         return $this->db->get('section_tbl')->result_array();
     }
 
@@ -30,7 +31,7 @@ class Section_Model extends CI_Model
     {
         $this->db->select('
             section_tbl.section_ID,
-            section_tbl.section_name,
+            section_tbl.section_name AS section_Name,
             section_tbl.grade_level,
             COUNT(enrollment_tbl.section_ID) AS enrolled_count
         ');
@@ -46,7 +47,7 @@ class Section_Model extends CI_Model
     public function check_duplicate_section($school_ID, $section_name, $grade_level, $exclude_section_ID)
     {
         $this->db->where('school_ID', $school_ID);
-        $this->db->where('section_Name', $section_name);
+        $this->db->where('section_name', $section_name);
         $this->db->where('grade_level', $grade_level);
         $this->db->where('section_ID !=', $exclude_section_ID); // Exclude current section
 
@@ -68,21 +69,19 @@ class Section_Model extends CI_Model
 
     public function search_section($query)
     {
-        $this->db->select('section_tbl.*, sy_tbl.SY');
+        $this->db->select('section_tbl.*');
         $this->db->from('section_tbl');
-        $this->db->join('sy_tbl', 'sy_tbl.sy_ID = section_tbl.sy_ID');
 
         if (is_numeric($query)) {
             $this->db->where('grade_level', (int)$query);
         } else {
             $this->db->group_start();
-            $this->db->like('section_Name', $query);
-            $this->db->or_like('sy_tbl.SY', $query);
+            $this->db->like('section_name', $query);
             $this->db->group_end();
         }
 
         // Sort alphabetically by section name (ascending)
-        $this->db->order_by('section_Name', 'ASC');
+        $this->db->order_by('section_name', 'ASC');
 
         return $this->db->get()->result_array();
     }
@@ -203,13 +202,12 @@ class Section_Model extends CI_Model
                 e.section_ID
             FROM students_tbl AS s
             INNER JOIN enrollment_tbl AS e 
-                ON s.entity_ID = e.Student_entity_ID
+                ON s.entity_ID = e.student_ID
             WHERE e.section_ID = ? 
-            AND e.school_ID = ?
             ORDER BY s.lname ASC, s.fname
         ";
 
-        $query = $this->db->query($sql, [$section_id, $school_id]);
+        $query = $this->db->query($sql, [$section_id]);
         return $query->result_array();
     }
 }

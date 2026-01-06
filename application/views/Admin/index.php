@@ -22,7 +22,7 @@
             <h1 class="site-title">LOGIN</h1>
             <p class="tagline">PLEASE LOGIN TO ADMIN DASHBOARD</p>
 
-            <form action="<?php echo base_url('Admin_Login') ?>" method="post">
+            <form method="post" action="<?php echo base_url('Admin_Login'); ?>">
                 <div style="position: relative; margin-bottom: 30px;">
                     <input type="email" class="input" name="email" id="email" placeholder="Email" required>
                     <label for="email">Email</label>

@@ -5,11 +5,13 @@ class Student_Model extends CI_Model
 
     function get_SY($s_ID)
     {
+        // Ensure consistent key casing expected by views/controllers
+        $this->db->select('sy_ID AS SY_ID, school_ID, s_ID, SY, status, no_max_students_per_classroom');
         $this->db->where('school_ID', $s_ID);
-        $this->db->order_by('SY_ID', 'DESC'); // Order from latest to oldest
+        $this->db->order_by('sy_ID', 'DESC'); // Order from latest to oldest
         $this->db->limit(1); // Only get the latest
         $query = $this->db->get('sy_tbl');
-        return $query->row_array(); // Return single latest SY row
+        return $query->row_array(); // Return single latest SY row with SY_ID alias
     }
 
     public function student_exists_by_id($studentID, $school_ID)
@@ -35,7 +37,7 @@ class Student_Model extends CI_Model
 
     function get_all_sections($s_ID, $sy_room_limit)
     {
-        $this->db->select('section_tbl.*');
+        $this->db->select('section_tbl.section_ID, section_tbl.school_ID, section_tbl.section_name AS section_Name, section_tbl.grade_level');
         $this->db->from('section_tbl');
         $this->db->where('section_tbl.school_ID', $s_ID);
         $this->db->order_by('section_tbl.grade_level', 'ASC');
@@ -59,7 +61,7 @@ class Student_Model extends CI_Model
     {
         $this->db->select("
             s.entity_ID                               AS student_entity_id,
-            s.Student_ID                              AS student_id,
+            s.student_ID                              AS Student_ID,
             s.fname, s.lname, s.mname, s.suffix,
             s.gender, s.birthdate, s.email,
             s.address_province                        AS province,
@@ -68,7 +70,7 @@ class Student_Model extends CI_Model
             s.address_street                          AS street,
             s.school_ID,
 
-            p.entity_ID                               AS parent_entity_id,
+            p.parent_ID                               AS parent_entity_id,
             p.parent_gardian_name                     AS parent_gardian,
             p.parent_gardian_contact_no               AS parent_gardian_contact_no,
             p.parent_gardian_contact_email            AS parent_gardian_contact_email,
@@ -77,9 +79,10 @@ class Student_Model extends CI_Model
             p.parent_gardian_contact_address_barangay AS parent_barangay,
             p.parent_gardian_contact_address_street   AS parent_street,
             p.student_Entity_ID,
+            sec.grade_level                           AS grade_lvl,
 
             /* 1 if enrolled in current SY, else 0 */
-            CASE WHEN e.ID IS NULL THEN 0 ELSE 1 END AS is_enrolled_current_sy
+            CASE WHEN e.enrollment_ID IS NULL THEN 0 ELSE 1 END AS is_enrolled_current_sy
         ", false);
 
         $this->db->from('students_tbl s');
@@ -90,9 +93,12 @@ class Student_Model extends CI_Model
         // Join enrollment for the current SY only (adjust table/columns as needed)
         $this->db->join(
             'enrollment_tbl e',
-            'e.Student_entity_ID = s.entity_ID AND e.SY_ID = ' . $this->db->escape($sy_id),
+            'e.student_ID = s.entity_ID AND e.sy_ID = ' . $this->db->escape($sy_id),
             'left'
         );
+
+        // Join section to get grade level
+        $this->db->join('section_tbl sec', 'sec.section_ID = e.section_ID', 'left');
 
         if (!empty($school_id)) {
             $this->db->where('s.school_ID', $school_id);
@@ -115,11 +121,13 @@ class Student_Model extends CI_Model
     {
         $this->db->select('
             students_tbl.*,
+            students_tbl.student_ID AS Student_ID,
             enrollment_tbl.*,
-            section_tbl.section_Name,
+            section_tbl.section_name AS section_Name,
+            section_tbl.grade_level AS grade_lvl,
 
             students_tbl.entity_ID AS student_entity_ID,
-            parents_tbl.entity_ID AS parent_entity_ID,
+            parents_tbl.parent_ID AS parent_entity_ID,
 
             parents_tbl.*
         ');
@@ -129,21 +137,14 @@ class Student_Model extends CI_Model
         // Enrollment
         $this->db->join(
             'enrollment_tbl',
-            'enrollment_tbl.Student_entity_ID = students_tbl.entity_ID',
-            'left'
-        );
-
-        // Student → Parent mapping
-        $this->db->join(
-            'student_parent_tbl',
-            'student_parent_tbl.student_entity_ID = students_tbl.entity_ID',
+            'enrollment_tbl.student_ID = students_tbl.entity_ID',
             'left'
         );
 
         // Parent
         $this->db->join(
             'parents_tbl',
-            'parents_tbl.entity_ID = student_parent_tbl.parent_entity_ID',
+            'parents_tbl.student_Entity_ID = students_tbl.entity_ID',
             'left'
         );
 
@@ -163,11 +164,12 @@ class Student_Model extends CI_Model
     {
         $this->db->select('
             students_tbl.*,
-            enrollment_tbl.grade_lvl,
+            students_tbl.student_ID AS Student_ID,
+            section_tbl.grade_level AS grade_lvl,
             section_tbl.section_ID AS section_ID,
-            section_tbl.section_Name,
+            section_tbl.section_name AS section_Name,
             section_tbl.grade_level AS section_grade_level,
-            parents_tbl.entity_ID AS parent_entity_ID,
+            parents_tbl.parent_ID AS parent_entity_ID,
             parents_tbl.parent_gardian_name,
             parents_tbl.parent_gardian_contact_no,
             parents_tbl.parent_gardian_contact_email
@@ -181,22 +183,15 @@ class Student_Model extends CI_Model
         // Join enrollment (filter SY in JOIN condition)
         $this->db->join(
             'enrollment_tbl',
-            'students_tbl.entity_ID = enrollment_tbl.Student_entity_ID 
-         AND enrollment_tbl.SY_ID = ' . $this->db->escape($sy_ID),
+            'students_tbl.entity_ID = enrollment_tbl.student_ID 
+         AND enrollment_tbl.sy_ID = ' . $this->db->escape($sy_ID),
             'left'
         );
 
-        // ✅ JOIN student_parent_tbl FIRST
-        $this->db->join(
-            'student_parent_tbl',
-            'student_parent_tbl.student_entity_ID = students_tbl.entity_ID',
-            'left'
-        );
-
-        // ✅ THEN join parents_tbl
+        // ✅ Join parents_tbl directly since student_parent_tbl is missing
         $this->db->join(
             'parents_tbl',
-            'parents_tbl.entity_ID = student_parent_tbl.parent_entity_ID',
+            'parents_tbl.student_Entity_ID = students_tbl.entity_ID',
             'left'
         );
 
@@ -215,12 +210,18 @@ class Student_Model extends CI_Model
     function delete_student($id)
     {
         // Delete from enrollment_tbl first (to avoid foreign key constraint issues)
-        $this->db->where('Student_entity_ID', $id);
+        $this->db->where('student_ID', $id);
         $this->db->delete('enrollment_tbl');
 
         // Then delete from student_tbl
         $this->db->where('entity_ID', $id);
         return $this->db->delete('students_tbl'); // Only one return
+    }
+
+    public function delete_parent($student_entity_id)
+    {
+        $this->db->where('student_Entity_ID', $student_entity_id);
+        return $this->db->delete('parents_tbl');
     }
 
     function insert_student($data)
@@ -279,13 +280,13 @@ class Student_Model extends CI_Model
 
     public function update_parent($student_entity_id, $data, $parent_entity_id)
     {
-        $this->db->where('entity_ID', $parent_entity_id);
+        $this->db->where('parent_ID', $parent_entity_id);
         $this->db->update('parents_tbl', $data);
     }
 
     public function update_enrolled_student($student_entity_id, $data)
     {
-        $this->db->where('Student_entity_ID', $student_entity_id);
+        $this->db->where('student_ID', $student_entity_id);
         $this->db->update('enrollment_tbl', $data);
     }
 
@@ -296,30 +297,29 @@ class Student_Model extends CI_Model
 
         $this->db->select('
             students_tbl.*,
-            e_latest.grade_lvl,
+            students_tbl.student_ID AS Student_ID,
+            section_tbl.grade_level AS grade_lvl,
             parents_tbl.parent_gardian_contact_no,
             parents_tbl.parent_gardian_contact_email,
             section_tbl.section_ID AS section_ID,
-            section_tbl.section_Name,
+            section_tbl.section_name AS section_Name,
             section_tbl.grade_level AS section_grade_level
         ');
         $this->db->from('students_tbl');
 
-        // Latest enrollment per student (SQL Server: ROW_NUMBER -> rn = 1)
+        // Latest enrollment per student (MySQL: ROW_NUMBER -> rn = 1)
         $latestEnrollSub = "
         (
-            SELECT  e.Student_entity_ID,
-                    e.grade_lvl,
+            SELECT  e.student_ID,
                     e.section_ID,
-                    e.SY_ID
+                    e.sy_ID
             FROM (
-                SELECT  e.Student_entity_ID,
-                        e.grade_lvl,
+                SELECT  e.student_ID,
                         e.section_ID,
-                        e.SY_ID,
+                        e.sy_ID,
                         ROW_NUMBER() OVER (
-                            PARTITION BY e.Student_entity_ID
-                            ORDER BY e.SY_ID DESC
+                            PARTITION BY e.student_ID
+                            ORDER BY e.sy_ID DESC
                         ) AS rn
                 FROM enrollment_tbl e
             ) e
@@ -327,7 +327,7 @@ class Student_Model extends CI_Model
         ) e_latest ";
 
         // Join latest enrollment
-        $this->db->join($latestEnrollSub, 'e_latest.Student_entity_ID = students_tbl.entity_ID', 'left', false);
+        $this->db->join($latestEnrollSub, 'e_latest.student_ID = students_tbl.entity_ID', 'left', false);
 
         // Parents
         $this->db->join('parents_tbl', 'students_tbl.entity_ID = parents_tbl.Student_entity_ID', 'left');
@@ -342,17 +342,17 @@ class Student_Model extends CI_Model
         $this->db->or_like('students_tbl.lname',   $clean_query);
         $this->db->or_like('students_tbl.mname',   $clean_query);
         $this->db->or_like('students_tbl.email',   $clean_query);
-        $this->db->or_like('e_latest.grade_lvl',   $clean_query); // NOTE: from latest enrollment
+        $this->db->or_like('section_tbl.grade_level',   $clean_query); // NOTE: from section_tbl
 
-        // Name combinations (SQL Server-friendly concatenation)
+        // Name combinations (MySQL CONCAT)
         $this->db->or_where(
-            "LOWER(LTRIM(RTRIM(students_tbl.fname)) + ' ' + LTRIM(RTRIM(students_tbl.lname))) LIKE " .
+            "LOWER(CONCAT(TRIM(students_tbl.fname), ' ', TRIM(students_tbl.lname))) LIKE " .
                 $this->db->escape(strtolower($likeWild)),
             null,
             false
         );
         $this->db->or_where(
-            "LOWER(LTRIM(RTRIM(students_tbl.fname)) + ' ' + LTRIM(RTRIM(students_tbl.mname)) + ' ' + LTRIM(RTRIM(students_tbl.lname))) LIKE " .
+            "LOWER(CONCAT(TRIM(students_tbl.fname), ' ', TRIM(students_tbl.mname), ' ', TRIM(students_tbl.lname))) LIKE " .
                 $this->db->escape(strtolower($likeWild)),
             null,
             false
@@ -393,9 +393,8 @@ class Student_Model extends CI_Model
             // Enrollment (latest SY only)
             ->join(
                 'enrollment_tbl',
-                'enrollment_tbl.Student_entity_ID = students_tbl.entity_ID
-             AND enrollment_tbl.SY_ID = ' . $SY_ID . '
-             AND enrollment_tbl.school_ID = ' . (int) $school_ID,
+                'enrollment_tbl.student_ID = students_tbl.entity_ID
+             AND enrollment_tbl.sy_ID = ' . $SY_ID,
                 'left'
             )
 
@@ -406,17 +405,10 @@ class Student_Model extends CI_Model
                 'left'
             )
 
-            // Student → Parent bridge
-            ->join(
-                'student_parent_tbl',
-                'student_parent_tbl.student_entity_ID = students_tbl.entity_ID',
-                'left'
-            )
-
-            // Parent
+            // Parent (Direct join as student_parent_tbl is missing)
             ->join(
                 'parents_tbl',
-                'parents_tbl.entity_ID = student_parent_tbl.parent_entity_ID',
+                'parents_tbl.student_Entity_ID = students_tbl.entity_ID',
                 'left'
             )
 

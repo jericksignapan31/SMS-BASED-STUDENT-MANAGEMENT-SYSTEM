@@ -19,14 +19,19 @@ class Post extends CI_Controller
         $email    = $this->input->post('email');
         $password = $this->input->post('password');
 
-        $this->load->model('Login_Model');
+        $this->load->model('Parent/Login_Model');
 
         $userInfo = $this->Login_Model->getUserByEmail($email);
 
-        if ($userInfo && password_verify($password, $userInfo->parent_password)) {
+        if ($userInfo && password_verify($password, $userInfo->password)) {
 
-            // 🔹 STEP 1: Get student_entity_ID via parent
-            $student_entity_ID = $this->Login_Model->get_student_id_by_parent($userInfo->entity_ID);
+            // 🔹 STEP 1: Get student_entity_ID via parent record
+            $student_entity_ID = $userInfo->student_Entity_ID;
+
+            if (!$student_entity_ID) {
+                // If not in columns, try model (safeguard)
+                $student_entity_ID = $this->Login_Model->get_student_id_by_parent($userInfo->parent_ID);
+            }
 
             if (!$student_entity_ID) {
                 $this->session->set_flashdata(
@@ -49,7 +54,7 @@ class Post extends CI_Controller
 
             // 🔹 STEP 3: Save session
             $session_data = array(
-                'parent_id'          => $userInfo->entity_ID,
+                'parent_id'          => $userInfo->parent_ID,
                 'student_Entity_ID'  => $student_entity_ID,
                 'school_ID'          => $school_ID,
                 'parent_logged_in'   => 'logged_in'

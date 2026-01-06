@@ -32,7 +32,31 @@ class Post extends CI_Controller
         $this->load->model('Admin/Login_model');
         $user = $this->Login_model->getUserByEmail($email);
 
-        if ($user && password_verify($password, $user->password)) {
+        // DEBUG - log what we got
+        error_log("Email: " . $email);
+        error_log("Password: " . $password);
+        error_log("User found: " . ($user ? 'YES' : 'NO'));
+        if ($user) {
+            error_log("DB Password: " . $user->password);
+            error_log("MD5 of input: " . md5($password));
+        }
+
+        // Support both bcrypt and MD5 passwords
+        $passwordValid = false;
+        if ($user) {
+            // Try bcrypt first
+            if (password_verify($password, $user->password)) {
+                $passwordValid = true;
+                error_log("Password verified with bcrypt");
+            } 
+            // Fallback to MD5
+            elseif ($user->password === md5($password)) {
+                $passwordValid = true;
+                error_log("Password verified with MD5");
+            }
+        }
+
+        if ($user && $passwordValid) {
             $session_data = array(
                 'admin_id'        => $user->admin_ID,
                 'school_ID'       => $user->school_ID,
@@ -42,6 +66,7 @@ class Post extends CI_Controller
             $this->session->set_userdata($session_data);
             redirect('Admin_dashboard');
         } else {
+            error_log("Login failed - passwordValid: " . ($passwordValid ? 'true' : 'false'));
             $this->session->set_flashdata('error-authentication', 'Incorrect username or password');
             redirect(base_url('Admin_portal'));
         }
@@ -694,9 +719,13 @@ class Post extends CI_Controller
 
         // Add student
         $data = [
-            'Student_ID'        => $studentID,
+            'student_ID'        => $studentID, // The LRN
+            'entity_ID'         => $studentID, // Use LRN as entity_ID for joins
+            'student_number'    => $studentID, // LRN
             'fname'             => $fname,
             'lname'             => $lname,
+            'firstname'         => $fname,
+            'lastname'          => $lname,
             'mname'             => $mname,
             'suffix'            => $suffix,
             'gender'            => $gender,
@@ -706,12 +735,13 @@ class Post extends CI_Controller
             'address_province'  => $address_province,
             'birthdate'         => $birthdate,
             'email'             => $email,
-            'password'          => password_hash($studentID, PASSWORD_DEFAULT),
             'school_ID'         => $school_ID,
-            'profile'           => "default-profile.png",
         ];
 
-        $student_entity_ID = $this->Student_Model->insert_student($data);
+        $student_db_id = $this->Student_Model->insert_student($data);
+        
+        // Use the LRN (studentID) as the entity identifier for the rest of the function
+        $student_entity_ID = $studentID; 
 
             /*
         |--------------------------------------------------------------------------
@@ -722,7 +752,7 @@ class Post extends CI_Controller
 
         if ($existing_parent) {
             // Use existing parent
-            $parent_ID = $existing_parent->entity_ID;
+            $parent_ID = $existing_parent->parent_ID;
         } else {
             // Add new parent
             $parent_data = [
@@ -733,7 +763,7 @@ class Post extends CI_Controller
                 'parent_gardian_contact_address_barangay'   => $parent_gardian_address_barangay,
                 'parent_gardian_contact_address_city'       => $parent_gardian_address_city,
                 'parent_gardian_contact_address_province'   => $parent_gardian_address_province,
-                'parent_password'                           => password_hash($parent_gardian_contact, PASSWORD_DEFAULT),
+                'password'                                  => password_hash($parent_gardian_contact, PASSWORD_DEFAULT),
                 'student_Entity_ID'                         => $student_entity_ID
             ];
 
@@ -743,21 +773,14 @@ class Post extends CI_Controller
 
         // Enroll student
         $enrollment_data = [
-            'Student_entity_ID' => $student_entity_ID,
-            'school_ID'         => $school_ID,
-            'SY_ID'             => $SY_ID,
-            'grade_lvl'         => $gLevel,
+            'student_ID'        => $student_entity_ID,
+            'sy_ID'             => $SY_ID,
             'section_ID'        => $section,
         ];
         $this->Student_Model->enroll_student($enrollment_data);
 
-        $parent_student_ID_data = [
-            'student_entity_ID'     => $student_entity_ID,
-            'parent_entity_ID'      => $parent_ID
-        ];
-
-        $this->Student_Model->link_parent_student($parent_student_ID_data);
-
+        // link_parent_student is omitted because parent_tbl already has student_Entity_ID
+        // and student_parent_tbl is missing in the database.
 
         $this->session->set_flashdata('success', 'Student added successfully.');
         redirect('Student_enlistment');
@@ -824,9 +847,12 @@ class Post extends CI_Controller
 
         // update student
         $data = [
-            'Student_ID'            => $studentID,
+            'student_ID'            => $studentID,
+            'student_number'        => $studentID,
             'fname'                 => $fname,
             'lname'                 => $lname,
+            'firstname'             => $fname,
+            'lastname'              => $lname,
             'mname'                 => $mname,
             'suffix'                => $suffix,
             'gender'                => $gender,
@@ -856,7 +882,6 @@ class Post extends CI_Controller
 
         // Update enrolled student
         $enrollment_data = [
-            'grade_lvl'             => $gLevel,
             'section_ID'            => $section,
         ];
         $this->Student_Model->update_enrolled_student($student_entity_id, $enrollment_data);
@@ -948,9 +973,12 @@ class Post extends CI_Controller
 
         // update student
         $data = [
-            'Student_ID'            => $studentID,
+            'student_ID'            => $studentID,
+            'student_number'        => $studentID,
             'fname'                 => $fname,
             'lname'                 => $lname,
+            'firstname'             => $fname,
+            'lastname'              => $lname,
             'mname'                 => $mname,
             'suffix'                => $suffix,
             'gender'                => $gender,
@@ -980,10 +1008,8 @@ class Post extends CI_Controller
 
         // Update enrolled student
         $enrollment_data = [
-            'Student_entity_ID'     => $student_entity_ID, // Adjust if this should be student_entity_ID
-            'school_ID'             => $school_ID,
-            'SY_ID'                 => $SY_ID,
-            'grade_lvl'             => $gLevel,
+            'student_ID'            => $student_entity_ID,
+            'sy_ID'                 => $SY_ID,
             'section_ID'            => $section,
         ];
         $this->Student_Model->enroll_student($enrollment_data);

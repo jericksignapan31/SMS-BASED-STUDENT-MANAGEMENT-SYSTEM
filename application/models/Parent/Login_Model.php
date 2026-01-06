@@ -43,16 +43,17 @@ class Login_Model extends CI_Model
         return $row ? $row->school_ID : null;
     }
 
-    public function get_student_id_by_parent($parent_entity_ID)
+    public function get_student_id_by_parent($parent_id)
     {
+        // student_Entity_ID is already a column in parents_tbl in this database version
         $row = $this->db
-            ->select('student_entity_ID')
-            ->from('student_parent_tbl')
-            ->where('parent_entity_ID', $parent_entity_ID)
+            ->select('student_Entity_ID')
+            ->from('parents_tbl')
+            ->where('parent_ID', $parent_id)
             ->limit(1)
             ->get()
             ->row();
 
-        return $row ? $row->student_entity_ID : null;
+        return $row ? $row->student_Entity_ID : null;
     }
 }

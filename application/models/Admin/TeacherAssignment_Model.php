@@ -22,10 +22,12 @@ class TeacherAssignment_Model extends CI_Model
     public function get_sections_by_grade($school_id, $grade_level = null)
     {
         if (empty($grade_level)) return [];
-        return $this->db->get_where('section_tbl', [
-            'school_ID' => $school_id,
-            'grade_level' => $grade_level
-        ])->result_array();
+        return $this->db->select('section_ID, section_name AS section_Name, grade_level')
+            ->from('section_tbl')
+            ->where([
+                'school_ID' => $school_id,
+                'grade_level' => $grade_level
+            ])->get()->result_array();
     }
 
     public function get_elementary_subjects()
@@ -137,7 +139,7 @@ class TeacherAssignment_Model extends CI_Model
             sched.time_end,
             sched.day,
             t.fname, t.mname, t.lname, t.suffix,
-            sub.subject_Name,
+            sub.subject_name AS subject_Name,
             sub.Department_ID AS subject_department_id
         ');
         $this->db->from('schedule_tbl AS sched');
@@ -146,7 +148,7 @@ class TeacherAssignment_Model extends CI_Model
         $this->db->where('sched.school_ID', $school_ID);
         $this->db->where('sched.grade_level', $grade_level);
         $this->db->where('sched.section_ID', $section_ID);
-        $this->db->where('sched.SY_ID', $sy_ID);
+        $this->db->where('sched.sy_ID', $sy_ID);
         $this->db->order_by('sched.time_start', 'ASC');
 
         $query = $this->db->get();
